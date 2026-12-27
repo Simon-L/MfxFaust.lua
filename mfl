@@ -1,0 +1,10 @@
+#! /bin/bash
+
+whereami=$(dirname "$0")
+if [ -d "$whereami/mfl_data" ]; then
+    cd $whereami/mfl_data
+    LUA_PREFIX=$PWD ./run.sh ./app/main.lua $1 -I$PWD/faustlibraries/
+else
+    echo "$whereami/mfl_data is missing. Aborting."
+    exit 1
+fi

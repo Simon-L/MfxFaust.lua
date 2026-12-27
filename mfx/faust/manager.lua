@@ -62,6 +62,7 @@ function M.setup_app(app)
   
   -- app.MfxFaustLib = ffi.load(os.getenv("QUIRK_DEVICE") and "./libMfxFaust.aarch64-jelos.so" or "./libMfxFaust.x86_64.so")
   if jit.os == "Linux" then app.MfxFaustLib = ffi.load("libMfxFaust.so")
+  elseif jit.os == "OSX" then app.MfxFaustLib = ffi.load("libMfxFaust.dylib")
   elseif jit.os == "Windows" then app.MfxFaustLib = ffi.load("MfxFaust") end
   
   function app:dump_faust_ui()

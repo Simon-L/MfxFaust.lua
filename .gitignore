@@ -2,3 +2,5 @@ prefix
 *.so*
 hererocks.py
 imgui.ini
+release
+*.tar.gz
